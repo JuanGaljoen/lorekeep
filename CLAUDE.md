@@ -69,10 +69,10 @@ emoji, and a clause on what it's doing here:
 > **🧭 Understand** — pinning CP4's request contract before any code
 
 Use the spine's emojis (Recall 📚 · Understand 🧭 · Design ✍️ · Diagnose 🩺 · Forge ⚒️ · Verify 🔍 ·
-Chronicle 📖 · ship 🚢). One line, then get on with the work — don't turn it into a header block.
+Chronicle 📖 · publish 🚢). One line, then get on with the work — don't turn it into a header block.
 
 **Delivering the work.** The spine ends at knowledge, not delivery. When Verify is green and you
-want it on the remote, `/ship` publishes the branch and opens the PR in one motion (they're two
+want it on the remote, `/publish` publishes the branch and opens the PR in one motion (they're two
 separate steps otherwise). Optional and outward-facing — it confirms before opening the PR.
 
 ## Model discipline
@@ -138,7 +138,7 @@ the branch's commits. Orbit is a mirror.** When the spec and the tracker disagre
 the tracker is what drifted.
 
 This matters because state is written by hand from more than one place — Verify ticks the spec and
-comments the Orbit ticket, ship moves its status — and any of those writes can be interrupted.
+comments the Orbit ticket, publish moves its status — and any of those writes can be interrupted.
 Rather than hope every write always fires, one is authoritative and the rest are recoverable:
 
 - **The spec tick is the load-bearing write.** Checking a checkpoint off in `specs/<TICKET-KEY>.md`

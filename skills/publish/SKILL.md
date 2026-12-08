@@ -1,9 +1,9 @@
 ---
-name: ship
+name: publish
 description: Commit, push the branch, and open a solid pull request once the work is done and verified — then, once the PR is merged, sync the default branch and delete the merged branch. Use when the user says "ship it" or wants finished work delivered to the remote, and again when they say "I merged the branch" and the merged branch needs cleaning up.
 ---
 
-# ship 🚢
+# publish 🚢
 
 The outward tail. Take work that's **done and verified** and deliver it: commit, publish the branch,
 and open a real pull request in one motion. Two steps people forget are separate — "Publish Branch"
@@ -12,7 +12,7 @@ half-shipped, and it writes a PR a reviewer can actually act on instead of GitHu
 default.
 
 **Two halves, one skill.** Shipping isn't done when the PR opens — it's done when the branch is
-merged and cleaned up. So `/ship` is lifecycle-aware:
+merged and cleaned up. So `/publish` is lifecycle-aware:
 - **Deliver** (steps 1–8) — the branch isn't merged yet: commit → push → PR.
 - **Land** (step 9) — you've merged the PR and say so: verify it really merged, sync the default
   branch, and delete the merged branch.
@@ -38,10 +38,10 @@ Deliver only work that's finished. Confirm, quickly:
   it first; evidence is what earns the ship.
 - **Chronicle considered.** Verify hands off to Chronicle before delivery (see Verify, "Hand off to
   Chronicle"), so on a normal flow the call was already made — **confirm it happened.**
-  Only if you arrived straight at ship without that handoff (no Verify this session) do you raise the
+  Only if you arrived straight at publish without that handoff (no Verify this session) do you raise the
   Chronicle question yourself: did anything earn a record (a surprising bug, a hard-won decision, a
   lesson)? If yes and nothing's captured, offer `/chronicle` first; if genuinely nothing, say so.
-  Ship is the backstop: ask once if the handoff never happened, and otherwise trust that it did.
+  Publish is the backstop: ask once if the handoff never happened, and otherwise trust that it did.
 - **There's something to ship.** If `git status` is clean *and* the branch is already pushed with a
   PR, there's nothing to do — say so and stop.
 
@@ -54,7 +54,7 @@ Work out everything *before* touching the remote: the branch name (step 3), the 
 If the invocation contains **`--dry-run`**, print the preview and make **no** changes — no
 `checkout`, `add`, `commit`, `push`, or `pr create`:
 ```
-## /ship --dry-run
+## /publish --dry-run
 
 Branch:     <name>
 Commit:     <conventional commit message>
@@ -154,7 +154,7 @@ checkpoints still unticked after this one):
 
 ### 8. Report
 ```
-## Shipped 🚢
+## Published 🚢
 - Branch: <branch>
 - Commit: <hash> — <summary>
 - PR:     <url>
@@ -162,7 +162,7 @@ checkpoints still unticked after this one):
 
 Next: merge when checks pass, or keep iterating on this branch.
 ```
-It's shipped when the PR is actually open — if checks fail after the push, say so with the output.
+It's published when the PR is actually open — if checks fail after the push, say so with the output.
 
 ### 9. Land — after the PR merges
 Triggered when I tell you the PR is merged (or `gh pr view` shows `MERGED`). This half syncs the

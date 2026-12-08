@@ -89,7 +89,7 @@ between ticking the spec and commenting the ticket. Bring the tracker back in li
   post one catch-up comment (`POST tickets/<KEY>/comments` with `{"body": "…"}`) naming the checkpoints that have been verified
   and what's next — match Verify's format, *"CPn verified (…, commit `<hash>`)"* (see Verify,
   *"Close the checkpoint"*); never *complete*, which reads as merged. Don't touch the
-  status: a checkpoint isn't the ticket; transitioning is ship's job at the terminal checkpoint.
+  status: a checkpoint isn't the ticket; transitioning is publish's job at the terminal checkpoint.
 
 Idempotent by construction — it posts only the missing delta and is a no-op once spec and tracker
 agree. This is the recovery rail: running `/start-ticket <KEY>` on a drifted ticket silently repairs

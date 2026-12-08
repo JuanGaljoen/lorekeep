@@ -138,14 +138,14 @@ you're committing and moving to the next checkpoint, not delivering, so Chronicl
 (see "Close the checkpoint" below, which is what a mid-ticket checkpoint runs instead). Asking
 "anything to chronicle?" after every checkpoint is just noise.
 
-Green Verify points at Chronicle, not straight at ship. So **before you offer to ship, ask the
+Green Verify points at Chronicle, not straight at publish. So **before you offer to publish, ask the
 Chronicle question out loud**: did anything here earn a record? A
 surprising bug, a decision that was hard to reach, a lesson the next person will trip on. If a
 verify turned up a real one — a stale proxy, a sharp dependency edge — name it and ask whether it's
 worth an ADR, rather than burying the rationale in an in-line comment and moving on.
 
-- **Something worth keeping** → say so and offer `/chronicle` before `/ship`.
-- **Genuinely nothing** → say "nothing worth chronicling here" explicitly, then it's clear to ship.
+- **Something worth keeping** → say so and offer `/chronicle` before `/publish`.
+- **Genuinely nothing** → say "nothing worth chronicling here" explicitly, then it's clear to publish.
 
 Either way the decision is **visible and mine** — never silently skipped.
 
@@ -153,10 +153,10 @@ Either way the decision is **visible and mine** — never silently skipped.
 
 **Multi-checkpoint tickets only.** This fires when `specs/<TICKET-KEY>.md` exists **and** this green
 Verify closed one checkpoint with more still to come. No spec file → single-shot work → skip this
-entirely; ship moves the ticket when it delivers.
+entirely; publish moves the ticket when it delivers.
 
-A checkpoint is done the moment its slice passes Verify — but that's usually not a ship (you commit
-it and move to the next checkpoint on the same branch). Between ships, nothing else talks to the
+A checkpoint is done the moment its slice passes Verify — but that's usually not a publish (you commit
+it and move to the next checkpoint on the same branch). Between publishes, nothing else talks to the
 tracker, so if Verify doesn't, Orbit drifts from the repo and a fresh session — or `/start-ticket`
 resuming — can't tell where things stand. So when a checkpoint lands, record it in the source of
 truth, then mirror it:
@@ -167,16 +167,16 @@ truth, then mirror it:
   trailer). **This commit is Verify's to make.** It's what makes the closed checkpoint durable in
   the source of truth and gives the mirror a real hash to cite; a checkpoint no one committed is the
   exact gap that used to bite. (The *terminal* checkpoint is the one exception — it flows on to
-  Chronicle then ship, which commits and delivers it.)
+  Chronicle then publish, which commits and delivers it.)
 - **Comment the ticket — the mirror.** One line via `POST $ORBIT_URL/api/v1/tickets/<KEY>/comments` (bearer `$ORBIT_API_TOKEN`; call shape in start-ticket step 1 — don't guess the URL, never print the token), citing the hash
   from the commit above — what was verified and what's next, e.g. *"CP2 verified (side_loc geometry, commit
-  `98d15bb`) — PR next."* Say *verified*, not *complete*: the PR isn't open yet, and only ship's
+  `98d15bb`) — PR next."* Say *verified*, not *complete*: the PR isn't open yet, and only publish's
   *merged* comment means done. If this write is
   interrupted, don't panic — it's only the mirror; the next `/start-ticket` reconcile reposts it from
   the spec (see start-ticket, *"Reconcile the tracker"*).
 - **Leave the status alone.** The ticket stays **In Progress** — a checkpoint is not the ticket.
-  Transitioning (In Review / Done) is ship's job, at the terminal checkpoint.
+  Transitioning (In Review / Done) is publish's job, at the terminal checkpoint.
 
 Order matters: tick and commit the spec **before** the Orbit comment, so an interruption leaves the
-mirror stale (recoverable) rather than the source of truth. Ship, when it later delivers, *reads*
-this progress rather than re-authoring it — so don't expect ship to re-post per-checkpoint notes.
+mirror stale (recoverable) rather than the source of truth. Publish, when it later delivers, *reads*
+this progress rather than re-authoring it — so don't expect publish to re-post per-checkpoint notes.

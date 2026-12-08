@@ -77,7 +77,7 @@ one expensive.
 One more in-repo file is ticket-scoped rather than permanent: when **Design** freezes a plan that
 spans multiple checkpoints, it writes `specs/<TICKET-KEY>.md` — the approach, contracts, and
 per-checkpoint file list. `start-ticket` and `Recall` read it to resume mid-ticket instead of
-re-deriving the design, `Verify` checks off checkpoints there as they land, and `ship` reads them to
+re-deriving the design, `Verify` checks off checkpoints there as they land, and `publish` reads them to
 deliver. Unlike an ADR (a permanent decision record written by Chronicle), a spec file is working
 scaffolding for the life of the ticket — it doesn't need to outlive it.
 
@@ -130,7 +130,7 @@ Alongside the six phases, a few optional skills bridge to the outside world. Thr
 bridge the tracker: `start-ticket` (fetch a ticket, branch, and drop onto the spine),
 `file-ticket` (turn understood work into a ticket), and `diagram` (experimental: wraps the
 [Floorplan](https://github.com/haydenschmitty/floorplan) plugin to build an interactive map of the repo
-locally; publishing it to Orbit isn't wired up yet). And `ship` (`/ship`) is the delivery tail: once Verify is green, it publishes the branch and opens the pull request in one motion — the two steps
+locally; publishing it to Orbit isn't wired up yet). And `publish` (`/publish`) is the delivery tail: once Verify is green, it publishes the branch and opens the pull request in one motion — the two steps
 people forget are separate — then moves the ticket to In Review, and to Done once it lands.
 
 The tracker is [Orbit](https://orbit-zeta-gilt.vercel.app/), reached over its REST API with plain
@@ -141,7 +141,7 @@ export ORBIT_URL=https://orbit-zeta-gilt.vercel.app
 export ORBIT_API_TOKEN=...   # from Orbit; ≥24 chars
 ```
 
-Without them, the ticket skills stop and ask rather than guess. `ship` also needs the `gh` CLI,
+Without them, the ticket skills stop and ask rather than guess. `publish` also needs the `gh` CLI,
 authed.
 
 The symlinks point back into this repo, so editing a skill here updates your live workflow with no
